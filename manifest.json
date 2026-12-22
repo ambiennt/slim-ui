@@ -13,5 +13,17 @@
 			"uuid": "bf6543af-caf5-4121-8bb2-c4033bd17319",
 			"version": [ 0, 1, 0 ]
 		}
+	],
+	"subpacks": [
+		{
+			"folder_name": "hud_on",
+			"name": "Slim HUD On",
+			"memory_tier": 0
+		},
+		{
+			"folder_name": "hud_off",
+			"name": "Slim HUD Off (Default)",
+			"memory_tier": 0
+		}
 	]
 }
