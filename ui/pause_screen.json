@@ -725,7 +725,7 @@
 								"size": [ "fill", "100%" ],
 								"controls": [
 									{ "sui_player_button@pause.sui_player_button": {} },
-									{ "sui_player_banner@pause.sui_player_banner": {} }
+									{ "sui_focus_border_button@pause.sui_focus_border_button": { "layer": 6 } }
 								]
 							}
 						},
@@ -784,18 +784,29 @@
 		"orientation": "horizontal",
 		"anchor_from": "left_middle",
 		"anchor_to": "left_middle",
-		"size": [ "100% - 4px", "100% - 4px" ],
-		"offset": [ 4, 0 ],
+		"offset": [ 7, 0 ],
 		"layer": 3,
 		"controls": [
 			{ "sui_player_pic_panel@pause.sui_player_pic_panel": { "layer": 1 } },
-			{ "sui_player_gamertag@pause.sui_gametag_wrapper": { "size": [ "fill", "100%" ], "layer": 1 } }
-		]
-	},
-	"sui_player_button_inset": {
-		"type": "panel",
-		"controls": [
-			{ "sui_player_button_content@pause.sui_player_button_content": {} }
+			{ "sui_player_gamertag@pause.sui_gametag_wrapper": { "size": [ "fill", "100%" ], "layer": 1 } },
+			{
+				"sui_button_padding": {
+					"type": "panel",
+					"size": [ 10, 0 ],
+					"bindings": [
+						{ "binding_name": "#button_enabled", "binding_type": "collection", "binding_collection_name": "players_collection", "binding_name_override": "#visible" }
+					]
+				}
+			},
+			{
+				"sui_banner_padding": {
+					"type": "panel",
+					"size": [ "8%", 0 ],
+					"bindings": [
+						{ "binding_name": "#button_disabled", "binding_type": "collection", "binding_collection_name": "players_collection", "binding_name_override": "#visible" }
+					]
+				}
+			}
 		]
 	},
 	"sui_player_button@sui_common.sui_list_row_button": {
@@ -803,21 +814,18 @@
 		"anchor_from": "top_left",
 		"anchor_to": "top_left",
 		"$sui_row_button_size": [ "100%", 28 ],
+		"$sui_content_size": [ "100%", "100%" ],
+		"$sui_locked_skin": "pause.sui_player_banner",
 		"$sui_row_action": "button.player_profile_card",
-		"$sui_row_content": "pause.sui_player_button_inset",
+		"$sui_row_content": "pause.sui_player_button_content",
 		"bindings": [
-			{ "binding_name": "#button_enabled", "binding_type": "collection", "binding_collection_name": "players_collection", "binding_name_override": "#visible" },
+			{ "binding_name": "#button_enabled", "binding_type": "collection", "binding_collection_name": "players_collection", "binding_name_override": "#enabled" },
 			{ "binding_type": "collection_details", "binding_collection_name": "players_collection" }
 		]
 	},
-	"sui_player_banner@pause.sui_player_grid_banner": {
-		"size": [ "100%", "100%" ],
-		"anchor_from": "top_left",
-		"anchor_to": "top_left",
-		"layer": 1,
-		"bindings": [
-			{ "binding_name": "#button_disabled", "binding_type": "collection", "binding_collection_name": "players_collection", "binding_name_override": "#visible" }
-		]
+	"sui_player_banner": {
+		"type": "image",
+		"texture": "textures/ui/MainBannersHover"
 	},
 	"sui_player_pic_panel": {
 		"type": "panel",
@@ -883,23 +891,6 @@
 		]
 	},
 
-	"sui_player_grid_banner_no_focus": {
-		"type": "image",
-		"texture": "textures/ui/MainBannersHover"
-	},
-	"sui_player_grid_banner": {
-		"type": "panel",
-		"controls": [
-			{
-				"sui_player_grid_banner_no_focus@pause.sui_player_grid_banner_no_focus": {
-					"controls": [
-						{ "sui_player_button_content@pause.sui_player_button_content": { "offset": [ 7, 0 ], "size": [ "92%", "90%" ] } }
-					]
-				}
-			},
-			{ "sui_focus_border_button@pause.sui_focus_border_button": { "layer": 5 } }
-		]
-	},
 	"sui_focus_border_button@common.button": {
 		"size": [ "100%", "100%" ],
 		"sound_volume": 0.0,
@@ -907,6 +898,9 @@
 		"default_control": "sui_default",
 		"hover_control": "sui_hover",
 		"pressed_control": "sui_pressed",
+		"bindings": [
+			{ "binding_name": "#button_disabled", "binding_type": "collection", "binding_collection_name": "players_collection", "binding_name_override": "#visible" }
+		],
 		"controls": [
 			{ "sui_default@pause.sui_filler_panel": {} },
 			{ "sui_hover@pause.sui_focus_border": {} },

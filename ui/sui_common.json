@@ -209,6 +209,7 @@
 		"hover_control": "sui_hover",
 		"pressed_control": "sui_pressed",
 		"locked_control": "sui_locked",
+		"$sui_locked_skin|default": "sui_common.sui_list_row_skin",
 		"$sui_content_size|default": [ "100% - 6px", "100% - 6px" ],
 		"$sui_has_world_thumbnail|default": false,
 		"button_mappings": [
@@ -232,7 +233,7 @@
 				}
 			},
 			{
-				"sui_locked@sui_common.sui_list_row_skin": {
+				"sui_locked@$sui_locked_skin": {
 					"$sui_surface_texture": "textures/ui/disabledButtonNoBorder",
 					"$sui_outline_color": "$dark_border_locked_color",
 					"layer": 1
