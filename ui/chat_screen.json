@@ -69,9 +69,6 @@
 		"size": [ "100%", "100%c" ],
 		"$scrolling_content_anchor_from": "bottom_left",
 		"$scrolling_content_anchor_to": "bottom_left",
-		"bindings": [
-			{ "binding_name": "#chat_visible", "binding_name_override": "#visible" }
-		],
 		"factory": {
 			"name": "messages_factory",
 			"max_children_size": 100,
@@ -81,6 +78,9 @@
 	"sui_message": {
 		"type": "panel",
 		"size": [ "100%", "100%c" ],
+		"bindings": [
+			{ "binding_name": "#chat_visible", "binding_name_override": "#visible" }
+		],
 		"controls": [
 			{
 				"sui_message_text": {
