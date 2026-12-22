@@ -201,8 +201,8 @@
 		"controls": [
 			{ "sui_frame@crafting.sui_inventory_frame": {} },
 			{ "sui_inventory_panel_top_half@$top_half_variant": { "layer": 2 } },
-			{ "sui_inventory_panel_bottom_half@common.inventory_panel_bottom_half": { "layer": 2, "$button_ref": "crafting.sui_inventory_container_slot_button", "$background_images": "crafting.sui_container_cell_images" } },
-			{ "hotbar_grid@common.hotbar_grid_template": { "layer": 2, "$button_ref": "crafting.sui_inventory_container_slot_button", "$background_images": "crafting.sui_container_cell_images" } }
+			{ "sui_inventory_panel_bottom_half@common.inventory_panel_bottom_half": { "layer": 2, "$button_ref": "crafting.sui_inventory_container_slot_button", "$background_images": "crafting.sui_player_cell_images" } },
+			{ "hotbar_grid@common.hotbar_grid_template": { "layer": 2, "$button_ref": "crafting.sui_inventory_container_slot_button", "$background_images": "crafting.sui_player_cell_images" } }
 		]
 	},
 	"sui_survival_panel_top_half": {
@@ -724,6 +724,12 @@
 		"size": "$cell_image_size",
 		"bindings": [
 			{ "binding_type": "view", "source_control_name": "$background_image_control_name", "resolve_sibling_scope": true, "source_property_name": "$sui_state_visible", "target_property_name": "#visible" }
+		]
+	},
+	"sui_player_cell_images@crafting.sui_container_cell_images": {
+		"controls": [
+			{ "sui_cell_classic@crafting.sui_slot_background_state": { "texture": "textures/ui/cell_image", "$sui_state_visible": "(#container_item_background = 0)" } },
+			{ "sui_cell_selected@crafting.sui_slot_background_state": { "texture": "textures/ui/recipe_book_touch_cell_selected", "$sui_state_visible": "(#container_item_background = 4)", "layer": 1 } }
 		]
 	},
 	"sui_crafting_container_cell_images@crafting.sui_container_cell_images": {

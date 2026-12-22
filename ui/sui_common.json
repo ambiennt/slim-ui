@@ -292,15 +292,7 @@
 					"layer": 2
 				}
 			},
-			{
-				"sui_safezone@sui_common.sui_container_safezone": {
-					"anims": "$screen_animations",
-					"animation_reset_name": "screen_animation_reset",
-					"propagate_alpha": true,
-					"disable_anim_fast_forward": true,
-					"layer": "$safezone_screen_matrix_layer"
-				}
-			},
+			{ "sui_safezone@sui_common.sui_safezone": { "$sui_container_overlays": true } },
 			{
 				"sui_full_screen_background@common_dialogs.full_screen_background": {
 					"anims": "$screen_animations",
@@ -328,44 +320,50 @@
 			}
 		]
 	},
-	"sui_container_safezone_buffer": {
+	"sui_safezone_buffer": {
 		"type": "panel",
 		"bindings": [
 			{ "binding_name": "$sui_safezone_visible", "binding_name_override": "#visible" }
 		]
 	},
-	"sui_container_safezone": {
+	"sui_safezone": {
 		"type": "stack_panel",
 		"orientation": "horizontal",
 		"size": [ "100%", "100%" ],
+		"anims": "$screen_animations",
+		"animation_reset_name": "screen_animation_reset",
+		"propagate_alpha": true,
+		"disable_anim_fast_forward": true,
+		"layer": "$safezone_screen_matrix_layer",
 		"controls": [
-			{ "sui_outer_left@sui_common.sui_container_safezone_buffer": { "size": "$left_horizontal_safezone_size", "$sui_safezone_visible": "#safezone_outer_left" } },
-			{ "sui_inner_left@sui_common.sui_container_safezone_buffer": { "size": "$left_horizontal_safezone_size", "$sui_safezone_visible": "#safezone_inner_left", "anchor_from": "top_left", "anchor_to": "top_left" } },
+			{ "sui_outer_left@sui_common.sui_safezone_buffer": { "size": "$left_horizontal_safezone_size", "$sui_safezone_visible": "#safezone_outer_left" } },
+			{ "sui_inner_left@sui_common.sui_safezone_buffer": { "size": "$left_horizontal_safezone_size", "$sui_safezone_visible": "#safezone_inner_left", "anchor_from": "top_left", "anchor_to": "top_left" } },
 			{
 				"sui_safezone_rows": {
 					"type": "stack_panel",
 					"orientation": "vertical",
 					"size": [ "fill", "100%" ],
 					"controls": [
-						{ "sui_outer_top@sui_common.sui_container_safezone_buffer": { "size": "$top_vertical_safezone_size", "$sui_safezone_visible": "#safezone_outer_top" } },
-						{ "sui_inner_top@sui_common.sui_container_safezone_buffer": { "size": "$top_vertical_safezone_size", "$sui_safezone_visible": "#safezone_inner_top" } },
-						{ "sui_content_area@sui_common.sui_container_content_area": {} },
-						{ "sui_inner_bottom@sui_common.sui_container_safezone_buffer": { "size": "$bottom_vertical_safezone_size", "$sui_safezone_visible": "#safezone_inner_bottom" } },
-						{ "sui_outer_bottom@sui_common.sui_container_safezone_buffer": { "size": "$bottom_vertical_safezone_size", "$sui_safezone_visible": "#safezone_outer_bottom" } }
+						{ "sui_outer_top@sui_common.sui_safezone_buffer": { "size": "$top_vertical_safezone_size", "$sui_safezone_visible": "#safezone_outer_top" } },
+						{ "sui_inner_top@sui_common.sui_safezone_buffer": { "size": "$top_vertical_safezone_size", "$sui_safezone_visible": "#safezone_inner_top" } },
+						{ "sui_content_area@sui_common.sui_screen_content_area": {} },
+						{ "sui_inner_bottom@sui_common.sui_safezone_buffer": { "size": "$bottom_vertical_safezone_size", "$sui_safezone_visible": "#safezone_inner_bottom" } },
+						{ "sui_outer_bottom@sui_common.sui_safezone_buffer": { "size": "$bottom_vertical_safezone_size", "$sui_safezone_visible": "#safezone_outer_bottom" } }
 					]
 				}
 			},
-			{ "sui_inner_right@sui_common.sui_container_safezone_buffer": { "size": "$right_horizontal_safezone_size", "$sui_safezone_visible": "#safezone_inner_right" } },
-			{ "sui_outer_right@sui_common.sui_container_safezone_buffer": { "size": "$right_horizontal_safezone_size", "$sui_safezone_visible": "#safezone_outer_right" } }
+			{ "sui_inner_right@sui_common.sui_safezone_buffer": { "size": "$right_horizontal_safezone_size", "$sui_safezone_visible": "#safezone_inner_right" } },
+			{ "sui_outer_right@sui_common.sui_safezone_buffer": { "size": "$right_horizontal_safezone_size", "$sui_safezone_visible": "#safezone_outer_right" } }
 		]
 	},
-	"sui_container_content_area": {
+	"sui_screen_content_area": {
 		"type": "panel",
 		"size": [ "100%", "fill" ],
 		"$modal_screen_size|default": [ 204, 140 ],
+		"$sui_container_overlays|default": false,
 		"controls": [
 			{ "root_screen_panel@$screen_content": {} },
-			{ "additional_screen_content@$additional_screen_content": {} },
+			{ "additional_screen_content@$additional_screen_content": { "ignored": "(not $sui_container_overlays)" } },
 			{
 				"popup_dialog_factory": {
 					"type": "factory",
@@ -376,7 +374,7 @@
 					}
 				}
 			},
-			{ "sui_bundle_tooltip@sui_common.sui_bundle_tooltip": {} }
+			{ "sui_bundle_tooltip@sui_common.sui_bundle_tooltip": { "ignored": "(not $sui_container_overlays)" } }
 		]
 	},
 
